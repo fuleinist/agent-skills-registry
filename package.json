@@ -1,0 +1,30 @@
+{
+  "name": "agent-skills-registry",
+  "version": "0.1.0",
+  "description": "A GitHub registry for AI agent skills with version pinning, dependency resolution, and one-click install commands",
+  "bin": {
+    "asr": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "echo \"No tests yet\" && exit 0",
+    "prepublish": "npm run build"
+  },
+  "keywords": ["agent", "skills", "claude-code", "codex", "cursor", "openclaw", "registry"],
+  "author": "fuleinist",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "semver": "^7.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/semver": "^7.5.6",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
