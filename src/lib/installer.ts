@@ -148,4 +148,20 @@ export class Installer {
   getInstallDir(): string {
     return this.installDir;
   }
+
+  /**
+   * Update the version in the local manifest
+   */
+  updateLocalVersion(skillName: string, newVersion: string): void {
+    const skillDir = path.join(this.installDir, skillName);
+    const manifestPath = path.join(skillDir, 'skill.json');
+
+    if (!fs.existsSync(manifestPath)) {
+      throw new Error(`No manifest found for ${skillName}`);
+    }
+
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    manifest.version = newVersion;
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+  }
 }
